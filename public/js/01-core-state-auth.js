@@ -290,4 +290,20 @@ window.onload = async function () {
     } else {
         if (typeof renderLogin === 'function') renderLogin();
     }
+    window.refreshActiveKijaroView = function() {
+    const mainEl = document.getElementById('mainContent');
+    if (!mainEl) return;
+
+    if (typeof window.renderDashboardView === 'function') {
+        window.renderDashboardView(mainEl);
+        return;
+    }
+    if (typeof window.renderDashboard === 'function') {
+        window.renderDashboard(mainEl);
+        return;
+    }
+    if (typeof window.renderDashboardLayout === 'function' && document.getElementById('appRoot')) {
+        window.renderDashboardLayout();
+    }
+};
 };
