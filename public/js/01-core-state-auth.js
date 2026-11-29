@@ -237,6 +237,24 @@ window.saveToMySQL = async function () {
     }
 };
 
+// Refresh tampilan aktif setelah data termuat
+window.refreshActiveKijaroView = function () {
+    const mainEl = document.getElementById('mainContent');
+    if (!mainEl) return;
+
+    if (typeof window.renderDashboardView === 'function') {
+        window.renderDashboardView(mainEl);
+        return;
+    }
+    if (typeof window.renderDashboard === 'function') {
+        window.renderDashboard(mainEl);
+        return;
+    }
+    if (typeof window.renderDashboardLayout === 'function' && document.getElementById('appRoot')) {
+        window.renderDashboardLayout();
+    }
+};
+
 // =========================================================================
 // INISIALISASI APLIKASI & PEMULIHAN SESI
 // =========================================================================
@@ -284,26 +302,13 @@ window.onload = async function () {
             }
             window.updateLastActivity();
             if (typeof renderDashboardLayout === 'function') renderDashboardLayout();
+            if (typeof window.refreshActiveKijaroView === 'function') {
+                setTimeout(() => window.refreshActiveKijaroView(), 50);
+            }
         } catch (e) {
             if (typeof renderLogin === 'function') renderLogin();
         }
     } else {
         if (typeof renderLogin === 'function') renderLogin();
     }
-    window.refreshActiveKijaroView = function() {
-    const mainEl = document.getElementById('mainContent');
-    if (!mainEl) return;
-
-    if (typeof window.renderDashboardView === 'function') {
-        window.renderDashboardView(mainEl);
-        return;
-    }
-    if (typeof window.renderDashboard === 'function') {
-        window.renderDashboard(mainEl);
-        return;
-    }
-    if (typeof window.renderDashboardLayout === 'function' && document.getElementById('appRoot')) {
-        window.renderDashboardLayout();
-    }
-};
 };
