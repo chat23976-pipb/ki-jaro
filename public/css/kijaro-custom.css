@@ -1,59 +1,75 @@
 /* =========================================================================
-   KI-JARO ELEGANT BLUE THEME, PRINT RULES & ACCESSIBILITY OVERLAYS
+   KI-JARO BENTO ELEGANT BLUE THEME, PRINT RULES & ACCESSIBILITY OVERLAYS
    ========================================================================= */
 
 :root {
-    --kijaro-primary: #1d4ed8;       /* Biru utama */
-    --kijaro-primary-dark: #1e3a8a;  /* Biru navy elegan */
-    --kijaro-primary-light: #eff6ff; /* Biru muda lembut */
-    --kijaro-accent: #2563eb;        /* Aksen biru aktif */
+    --kijaro-primary: #1d4ed8;        /* Biru utama */
+    --kijaro-primary-hover: #1e40af;  /* Biru hover */
+    --kijaro-primary-dark: #1e3a8a;   /* Biru navy */
+    --kijaro-primary-soft: #eff6ff;   /* Biru lembut */
+    --kijaro-primary-border: #dbeafe; /* Garis biru halus */
+    --kijaro-accent: #2563eb;         /* Aksen biru aktif */
     --kijaro-surface: #ffffff;
-    --kijaro-bg: #f1f5f9;
+    --kijaro-bg: #f4f7fb;
 }
 
 .animate-fadeIn {
-    animation: fadeIn 0.25s ease-in-out;
+    animation: fadeIn 0.25s ease-out;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Nuansa elegan dominan biru pada permukaan, kartu, dan tombol */
+/* Latar belakang bersih bernuansa biru-keabuan ala modern dashboard */
 body {
-    background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 220px, #f1f5f9 100%);
+    background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(30, 58, 138, 0.06) 0%, transparent 38%),
+        var(--kijaro-bg);
     color: #0f172a;
 }
 
+/* Kartu & panel bergaya bento yang bersih dan berjarak */
 .bg-white {
     background-color: var(--kijaro-surface) !important;
-    border-color: #dbeafe;
+    border-color: var(--kijaro-primary-border);
 }
 
-/* Memperhalus bayangan & border kartu/panel agar tampak modern */
+#mainContent > div,
+#mainContent > section {
+    border-radius: 1.25rem;
+}
+
 .shadow-sm {
-    box-shadow: 0 2px 10px -2px rgba(30, 58, 138, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: 0 4px 18px -4px rgba(30, 58, 138, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.03) !important;
+}
+
+.shadow-lg,
+.shadow-xl {
+    box-shadow: 0 12px 28px -8px rgba(29, 78, 216, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.05) !important;
 }
 
 .shadow-2xl {
-    box-shadow: 0 20px 45px -12px rgba(30, 58, 138, 0.18) !important;
+    box-shadow: 0 24px 50px -14px rgba(30, 58, 138, 0.2) !important;
 }
 
-/* Menyelaraskan tombol aksi utama & aksen ke palet biru elegan */
+/* Dominasi warna biru pada tombol, badge, highlight, dan border */
 .bg-indigo-600 {
-    background-color: #1d4ed8 !important;
+    background-color: var(--kijaro-primary) !important;
 }
 .hover\:bg-indigo-700:hover {
-    background-color: #1e40af !important;
+    background-color: var(--kijaro-primary-hover) !important;
 }
 .text-indigo-600,
-.text-indigo-700 {
-    color: #1d4ed8 !important;
+.text-indigo-700,
+.text-indigo-800 {
+    color: var(--kijaro-primary) !important;
 }
 .bg-indigo-50,
 .bg-indigo-100 {
-    background-color: #eff6ff !important;
+    background-color: var(--kijaro-primary-soft) !important;
 }
 .border-indigo-200,
 .border-indigo-300,
@@ -61,13 +77,32 @@ body {
     border-color: #bfdbfe !important;
 }
 
-/* Header tabel elegan bernuansa biru lembut */
-thead {
-    background-color: #eff6ff;
-    color: #1e3a8a;
+/* Input & select lebih tegas saat fokus dengan ring biru */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--kijaro-accent) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
 }
 
-tbody tr:hover {
+/* Tabel bergaya bersih modern dengan header biru lembut */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+thead th {
+    background-color: #eff6ff !important;
+    color: #1e3a8a !important;
+    font-weight: 700;
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover td {
     background-color: #f8fbff;
 }
 
