@@ -240,7 +240,7 @@ window.saveToMySQL = async function () {
 // Refresh tampilan aktif setelah data termuat
 window.refreshActiveKijaroView = function () {
     const mainEl = document.getElementById('mainContent');
-    if (!mainEl) return;
+    if (!mainEl || !window.currentUser) return;
 
     if (typeof window.renderDashboardView === 'function') {
         window.renderDashboardView(mainEl);
@@ -303,7 +303,7 @@ window.onload = async function () {
             window.updateLastActivity();
             if (typeof renderDashboardLayout === 'function') renderDashboardLayout();
             if (typeof window.refreshActiveKijaroView === 'function') {
-                setTimeout(() => window.refreshActiveKijaroView(), 50);
+                setTimeout(() => window.refreshActiveKijaroView(), 150);
             }
         } catch (e) {
             if (typeof renderLogin === 'function') renderLogin();
