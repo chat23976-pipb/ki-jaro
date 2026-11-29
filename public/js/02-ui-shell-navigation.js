@@ -212,7 +212,7 @@ window.toggleThemeSettingsDrawer = function () {
     drawer.classList.toggle('translate-x-full');
 };
 
-window.applyUiTheme = function (opts = {}) {
+window.applyUiTheme = function(opts = {}) {
     if (opts.mode === 'dark') {
         document.body.classList.add('bg-slate-900', 'text-slate-100');
         document.body.classList.remove('bg-slate-100', 'text-slate-800');
@@ -222,7 +222,7 @@ window.applyUiTheme = function (opts = {}) {
     }
 
     if (opts.contrast === 'high') {
-        document.body.style.filter = 'contrast(1.2)';
+        document.body.style.filter = 'contrast(1.15)';
     } else if (opts.contrast === 'normal') {
         document.body.style.filter = '';
     }
@@ -238,16 +238,20 @@ window.applyUiTheme = function (opts = {}) {
 
     if (opts.color) {
         document.documentElement.style.setProperty('--kijaro-accent', opts.color);
+        document.documentElement.style.setProperty('--kijaro-primary', opts.color);
     }
 };
 
-window.resetThemeSettings = function () {
+window.resetThemeSettings = function() {
     document.body.classList.add('bg-slate-100', 'text-slate-800');
     document.body.classList.remove('bg-slate-900', 'text-slate-100');
     document.body.style.filter = '';
     document.documentElement.dir = 'ltr';
-    document.documentElement.style.removeProperty('--kijaro-accent');
-    window.showToast('Pengaturan tampilan dikembalikan ke default.', 'info');
+    document.documentElement.style.setProperty('--kijaro-primary', '#1d4ed8');
+    document.documentElement.style.setProperty('--kijaro-primary-dark', '#1e3a8a');
+    document.documentElement.style.setProperty('--kijaro-primary-light', '#eff6ff');
+    document.documentElement.style.setProperty('--kijaro-accent', '#2563eb');
+    window.showToast('Tema dominan biru dikembalikan ke pengaturan awal.', 'info');
 };
 
 window.toggleBrowserFullscreen = function () {
