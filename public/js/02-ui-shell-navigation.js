@@ -39,9 +39,9 @@ window.showToast = window.showToast || function (message, type = 'success') {
 // =========================================================================
 // SIGNATURE CANVAS SYSTEM
 // =========================================================================
-let _sigCanvasCtx = null;
-let _sigCallback = null;
-let _sigDrawing = false;
+window._sigCanvasCtx = window._sigCanvasCtx || null;
+window._sigCallback = window._sigCallback || null;
+window._sigDrawing = window._sigDrawing || false;
 
 window._ensureSignatureModal = function () {
     let modal = document.getElementById('signatureCanvasModal');
