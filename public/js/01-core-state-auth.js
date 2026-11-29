@@ -1,5 +1,5 @@
 // =========================================================================
-// KI-JARO CORE STATE, AUTH, SESSION, EMAIL & MYSQL SYNC (TAHAP 1)
+// KI-JARO CORE STATE, AUTH, SESSION, EMAIL & MYSQL SYNC (TAHAP 1 - AMAN)
 // =========================================================================
 
 window.DB = window.DB || {
@@ -42,12 +42,11 @@ window.ROLE_LABELS = window.ROLE_LABELS || {
 };
 
 window.SUB_UNIT_ROLES = window.SUB_UNIT_ROLES || ['koordinator', 'tendik', 'program'];
-window.IDLE_TIMEOUT_MS = window.IDLE_TIMEOUT_MS || (60 * 60 * 1000); // 1 jam
+window.IDLE_TIMEOUT_MS = window.IDLE_TIMEOUT_MS || (60 * 60 * 1000);
 let _idleTimerId = null;
 
 window.currentUser = window.currentUser || null;
 
-// Sanitasi karakter HTML agar aman saat disisipkan ke template DOM
 window.sanitizeHTML = function (str) {
     if (str === null || str === undefined) return '';
     return String(str)
@@ -58,7 +57,6 @@ window.sanitizeHTML = function (str) {
         .replace(/'/g, '&#39;');
 };
 
-// Ambil seluruh role aktif milik pengguna (mendukung multi-role)
 window.getUserRoles = function (userObj) {
     if (!userObj) return [];
     if (Array.isArray(userObj.roles) && userObj.roles.length > 0) {
@@ -67,14 +65,12 @@ window.getUserRoles = function (userObj) {
     return userObj.role ? [String(userObj.role).trim()] : [];
 };
 
-// Periksa apakah akun hanya berperan sebagai viewer
 window.isPureViewer = function (userObj = window.currentUser) {
     if (!userObj) return true;
     const roles = getUserRoles(userObj);
     return roles.length > 0 && roles.every(r => r === 'viewer');
 };
 
-// Validasi hak akses aksi tulis/ubah data
 window.requireWriteAccess = function (allowedRoles = []) {
     if (!window.currentUser) {
         if (typeof showToast === 'function') showToast('Sesi login tidak ditemukan. Silakan login kembali.', 'error');
@@ -94,7 +90,6 @@ window.requireWriteAccess = function (allowedRoles = []) {
     return hasAccess;
 };
 
-// Perbarui stempel waktu aktivitas dan reset timer idle 1 jam
 window.updateLastActivity = function () {
     const now = Date.now();
     try {
@@ -234,81 +229,5 @@ window.saveToMySQL = async function () {
     } catch (e) {
         console.error('Gagal menyimpan ke MySQL:', e);
         return null;
-    }
-};
-
-// Refresh tampilan aktif setelah data termuat
-window.refreshActiveKijaroView = function () {
-    const mainEl = document.getElementById('mainContent');
-    if (!mainEl || !window.currentUser) return;
-
-    if (typeof window.renderDashboardView === 'function') {
-        window.renderDashboardView(mainEl);
-        return;
-    }
-    if (typeof window.renderDashboard === 'function') {
-        window.renderDashboard(mainEl);
-        return;
-    }
-    if (typeof window.renderDashboardLayout === 'function' && document.getElementById('appRoot')) {
-        window.renderDashboardLayout();
-    }
-};
-
-// =========================================================================
-// INISIALISASI APLIKASI & PEMULIHAN SESI
-// =========================================================================
-window.onload = async function () {
-    try {
-        await window.loadDataFromMySQL();
-    } catch (err) {
-        console.warn('Gagal load dari MySQL, lanjutkan dengan data default/lokal.', err);
-    }
-
-    (window.DB.cascadingTim || []).forEach(ct => {
-        if (ct.isSupport && !ct.validationStatus) {
-            ct.validationStatus = 'Disetujui';
-            ct.tier = '5.5';
-        }
-    });
-    (window.DB.cascadingUnit || []).forEach(cu => {
-        if (cu.isSupport && !cu.validationStatus) {
-            cu.validationStatus = 'Disetujui';
-            cu.tier = '6.5';
-        }
-    });
-
-    const savedUser = localStorage.getItem('ki_jaro_user');
-    const lastActive = parseInt(localStorage.getItem('ki_jaro_last_active') || '0', 10);
-
-    if (savedUser) {
-        if (lastActive > 0 && (Date.now() - lastActive >= window.IDLE_TIMEOUT_MS)) {
-            localStorage.removeItem('ki_jaro_user');
-            localStorage.removeItem('ki_jaro_last_active');
-            if (typeof renderLogin === 'function') renderLogin();
-            if (typeof showToast === 'function') showToast('Sesi Anda telah berakhir (>1 jam tanpa aktivitas). Silakan login kembali.', 'info');
-            return;
-        }
-        try {
-            const parsed = JSON.parse(savedUser);
-            const freshUser = (window.DB.users || []).find(u => u.username === parsed.username);
-            if (freshUser) {
-                const roles = getUserRoles(freshUser);
-                freshUser.roles = roles;
-                freshUser.role = (parsed.role && roles.includes(parsed.role)) ? parsed.role : roles[0];
-                window.currentUser = freshUser;
-            } else {
-                window.currentUser = parsed;
-            }
-            window.updateLastActivity();
-            if (typeof renderDashboardLayout === 'function') renderDashboardLayout();
-            if (typeof window.refreshActiveKijaroView === 'function') {
-                setTimeout(() => window.refreshActiveKijaroView(), 150);
-            }
-        } catch (e) {
-            if (typeof renderLogin === 'function') renderLogin();
-        }
-    } else {
-        if (typeof renderLogin === 'function') renderLogin();
     }
 };
