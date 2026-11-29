@@ -969,7 +969,7 @@ window.previewAndPrintSKP = function (skpId) {
     area.scrollIntoView({ behavior: 'smooth' });
 };
 
-let currentActiveLaporanType = 'kinerja';
+window.currentActiveLaporanType = window.currentActiveLaporanType || 'kinerja';
 window.openLaporanModal = function (type) {
     currentActiveLaporanType = type;
     const modal = document.getElementById('laporanPopupModal');
