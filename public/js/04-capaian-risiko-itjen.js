@@ -149,7 +149,8 @@ window.triggerPrintItjenReport = function () {
 // =========================================================================
 // MANAJEMEN RISIKO 5x5 & EXPORT/IMPORT CSV RISIKO
 // =========================================================================
-let lastRisikoErrorLog = [];
+window.lastRisikoErrorLog = window.lastRisikoErrorLog || [];
+
 
 window.openExportRisikoCsvModal = function () {
     const modal = document.getElementById('exportRisikoCsvModal');
@@ -490,7 +491,7 @@ window.downloadLogRisikoError = function () {
 // =========================================================================
 // IMPORT / TEMPLATE CSV CAPAIAN KINERJA
 // =========================================================================
-let lastCapaianErrorLog = [];
+window.lastCapaianErrorLog = window.lastCapaianErrorLog || [];
 
 window.downloadTemplateCapaian = function () {
     const headers = [
